@@ -29,23 +29,61 @@ track_sprite.SetX(bar_x);
 track_sprite.SetY(bar_y);
 track_sprite.SetZ(9);
 
-# Fill sprite — created once, image swapped each frame
+# Fill sprite — created once, scaled dynamically
 fill_sprite = Sprite();
 fill_sprite.SetX(bar_x);
 fill_sprite.SetY(bar_y);
 fill_sprite.SetZ(10);
 
 fill_image = Image("bar_fill.png");
+current_progress = 0.0;
+target_progress = 0.0;
 last_width = 0;
 
+fun update_bar (prog) {
+    if (prog > 1.0) prog = 1.0;
+    if (prog < 0.0) prog = 0.0;
+    w = Math.Int(bar_width * prog);
+    if (w > 0 && w != last_width) {
+        last_width = w;
+        scaled = fill_image.Scale(w, bar_height);
+        fill_sprite.SetImage(scaled);
+    }
+}
+
+# Boot Progress Listener
 Plymouth.SetBootProgressFunction(
   fun(time, progress) {
-    fill_width = Math.Int(bar_width * progress);
-    if (fill_width > 1 && fill_width != last_width) {
-      last_width = fill_width;
-      scaled = fill_image.Scale(fill_width, bar_height);
-      fill_sprite.SetImage(scaled);
+    # Systemd raw progress reports 0.0 to 1.0, but often stops around 0.2-0.3 before desktop launches
+    # Scale raw progress to cover the first 75%
+    scaled_p = progress * 2.5;
+    if (scaled_p > 0.85) scaled_p = 0.85;
+    if (scaled_p > target_progress) {
+        target_progress = scaled_p;
     }
+  }
+);
+
+# Smooth 50 FPS refresh loop that advances the bar smoothly with real boot time
+Plymouth.SetRefreshRate(50);
+Plymouth.SetRefreshFunction(
+  fun() {
+    # Gradually increment target progress based on time so it fills smoothly with boot
+    if (target_progress < 0.95) {
+        target_progress = target_progress + 0.0035;
+    }
+    # Ease current towards target
+    if (current_progress < target_progress) {
+        current_progress = current_progress + (target_progress - current_progress) * 0.15;
+        update_bar(current_progress);
+    }
+  }
+);
+
+# When boot completes and Plymouth is ordered to quit, fill bar to 100%
+Plymouth.SetQuitFunction(
+  fun() {
+    update_bar(1.0);
   }
 );
 
