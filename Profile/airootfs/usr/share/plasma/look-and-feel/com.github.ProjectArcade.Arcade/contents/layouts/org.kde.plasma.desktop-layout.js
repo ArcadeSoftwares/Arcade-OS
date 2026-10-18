@@ -93,7 +93,7 @@ var tasks = dock.addWidget("org.kde.plasma.icontasks")
 tasks.currentConfigGroup = ["General"]
 tasks.writeConfig("launchers", [
     "preferred://filemanager",
-    "applications:org.kde.konsole.desktop",
+    "applications:org.gnome.Console.desktop",
     "preferred://browser",
     "applications:org.kde.plasma-systemmonitor.desktop",
     "applications:systemsettings.desktop",

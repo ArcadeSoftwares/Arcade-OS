@@ -1,0 +1,10 @@
+[General]
+ColorScheme=ArcadeDark
+fixed=JetBrainsMono Nerd Font,10,-1,5,50,0,0,0,0,0
+
+[Icons]
+Theme=Arcade-icons
+
+[KDE]
+LookAndFeelPackage=com.github.ProjectArcade.Arcade
+widgetStyle=kvantum-dark

@@ -135,7 +135,7 @@ plymouth
 plasma-desktop
 plasma-nm
 dolphin
-konsole
+gnome-console
 systemsettings
 discover
 kde-gtk-config
@@ -149,6 +149,8 @@ sddm
 # Fonts
 noto-fonts
 ttf-dejavu
+ttf-jetbrains-mono-nerd
+ttf-nerd-fonts-symbols
 
 # Installer
 calamares

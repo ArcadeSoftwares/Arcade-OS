@@ -1,11 +1,8 @@
 # Load Starship prompt
 if command -v starship &>/dev/null; then
+    precmd_functions=(${precmd_functions:#prompt_*})
+    RPROMPT=''
     eval "$(starship init zsh)"
-fi
-
-# AnimeTerminal style fastfetch banner
-if [[ -o interactive ]] && [ -f "$HOME/.config/fastfetch/fetch.sh" ]; then
-    bash "$HOME/.config/fastfetch/fetch.sh"
 fi
 
 alias ls='ls --color=auto'

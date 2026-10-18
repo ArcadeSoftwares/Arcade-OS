@@ -38,7 +38,7 @@ taskBar.currentConfigGroup = ["General"]
 taskBar.writeConfig("launchers", [
     "preferred://filemanager",
     "preferred://browser",
-    "applications:org.kde.konsole.desktop",
+    "applications:org.gnome.Console.desktop",
     "applications:org.kde.systemsettings.desktop"
 ])
 panel.addWidget("org.kde.plasma.appmenu")

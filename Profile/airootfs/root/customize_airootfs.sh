@@ -27,6 +27,9 @@ if [[ -f "/home/arcade/.zshrc" ]]; then
     mkdir -p /etc/zsh
     cat << 'EOS' > /etc/zsh/zshrc.local
 if command -v starship &>/dev/null; then
+    # Disable grml prompt handlers so starship prompt takes over
+    precmd_functions=(${precmd_functions:#prompt_*})
+    RPROMPT=''
     eval "$(starship init zsh)"
 fi
 if [[ -o interactive ]] && [ -f "$HOME/.config/fastfetch/fetch.sh" ]; then
@@ -50,3 +53,7 @@ EOS
 if ! grep -q "bash.bashrc.local" /etc/bash.bashrc 2>/dev/null; then
     echo '[ -f /etc/bash.bashrc.local ] && . /etc/bash.bashrc.local' >> /etc/bash.bashrc 2>/dev/null || true
 fi
+
+# Set proper ownership for live user home
+chown -R 1000:1000 /home/arcade 2>/dev/null || true
+chmod -R u+rwX,go+rX /home/arcade 2>/dev/null || true

@@ -181,6 +181,11 @@ check_dependencies() {
 
 clean_workspace() {
     step_header "Cleaning Previous Build Workspaces"
+    info "Unmounting lingering filesystems in work directory..."
+    sudo umount -Rf "$WORK_DIR" 2>/dev/null || true
+    sudo umount -l "$WORK_DIR/x86_64/airootfs/proc" 2>/dev/null || true
+    sudo umount -l "$WORK_DIR/x86_64/airootfs/sys" 2>/dev/null || true
+    sudo umount -l "$WORK_DIR/x86_64/airootfs/dev" 2>/dev/null || true
     info "Purging ${GRAY}work/${NC} and ${GRAY}out/${NC} directories..."
     if [[ -d "$WORK_DIR" || -d "$OUT_DIR" || -d "${PROFILE_DIR}/work" || -d "${PROFILE_DIR}/out" ]]; then
         sudo rm -rf "$WORK_DIR" "$OUT_DIR" "${PROFILE_DIR}/work" "${PROFILE_DIR}/out"
@@ -265,6 +270,10 @@ build_iso() {
     if [[ -d "$WORK_DIR" ]]; then
         if [[ ! -f "${WORK_DIR}/iso/arch/x86_64/airootfs.sfs" || "$DO_CLEAN" == true ]]; then
             warn "Cleaning dirty workspace cache before build..."
+            sudo umount -Rf "$WORK_DIR" 2>/dev/null || true
+            sudo umount -l "$WORK_DIR/x86_64/airootfs/proc" 2>/dev/null || true
+            sudo umount -l "$WORK_DIR/x86_64/airootfs/sys" 2>/dev/null || true
+            sudo umount -l "$WORK_DIR/x86_64/airootfs/dev" 2>/dev/null || true
             sudo rm -rf "$WORK_DIR"
         fi
     fi
