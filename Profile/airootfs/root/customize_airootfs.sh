@@ -54,6 +54,12 @@ if ! grep -q "bash.bashrc.local" /etc/bash.bashrc 2>/dev/null; then
     echo '[ -f /etc/bash.bashrc.local ] && . /etc/bash.bashrc.local' >> /etc/bash.bashrc 2>/dev/null || true
 fi
 
+# Install Brave Origin Browser
+echo "Installing Brave Origin..."
+if command -v curl &>/dev/null; then
+    curl -fsS https://dl.brave.com/install.sh | FLAVOR=origin sh || true
+fi
+
 # Set proper ownership for live user home
 chown -R 1000:1000 /home/arcade 2>/dev/null || true
 chmod -R u+rwX,go+rX /home/arcade 2>/dev/null || true
