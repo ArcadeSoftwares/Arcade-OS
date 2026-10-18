@@ -300,7 +300,7 @@ run_vm() {
     local memory="4G"
     local cores="4"
     local runner="qemu"
-    local boot_mode="bios"
+    local boot_mode="uefi"
     local target_iso=""
 
     while [[ $# -gt 0 ]]; do
