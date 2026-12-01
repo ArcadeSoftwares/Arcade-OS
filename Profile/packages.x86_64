@@ -131,21 +131,6 @@ zsh-autosuggestions
 # Splash
 plymouth
 
-# Desktop
-plasma-desktop
-plasma-nm
-dolphin
-gnome-console
-systemsettings
-discover
-kde-gtk-config
-breeze
-kscreen
-xorg-server
-
-# Display manager  
-sddm
-
 # Fonts
 noto-fonts
 ttf-dejavu
@@ -155,14 +140,9 @@ ttf-nerd-fonts-symbols
 # Installer
 calamares
 kpmcore
-partitionmanager
 
 # Network
 networkmanager
 
-xorg-xrandr
-plasma-workspace
-kvantum
-plasma-systemmonitor
 chafa
 starship
