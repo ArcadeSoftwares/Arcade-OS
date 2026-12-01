@@ -1,15 +1,15 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-$username\
-$hostname\
-$directory\
+[┌─](bold purple)\
+[\\[](bold red)$username$hostname[\\]](bold red) \
+[\\[](bold cyan)$directory[\\]](bold cyan)\
 $git_branch\
 $git_status\
 $time\
 $cmd_duration\
 $line_break\
-$character"""
+[└─](bold purple)$character"""
 
 [username]
 show_always = true
@@ -20,18 +20,18 @@ format = "[$user]($style)"
 [hostname]
 ssh_only = false
 style = "bold cyan"
-format = "[@$hostname]($style) "
+format = "[@](bold purple)[$hostname]($style)"
 
 [directory]
-style = "bold yellow"
-format = "[$path]($style) "
+style = "bold green"
+format = "[$path]($style)"
 truncation_length = 3
 truncation_symbol = ".../"
 
 [git_branch]
 symbol = "git:"
 style = "bold purple"
-format = "[$symbol$branch]($style) "
+format = "[\\[](bold purple)[$symbol$branch]($style)[\\]](bold purple) "
 
 [git_status]
 style = "bold red"
@@ -40,15 +40,15 @@ format = "([$all_status$ahead_behind]($style) )"
 [time]
 disabled = false
 time_format = "%R"
-style = "dimmed white"
-format = "[$time]($style) "
+style = "bold cyan"
+format = "[\\[$time\\]]($style) "
 
 [cmd_duration]
 min_time = 2000
-style = "yellow"
-format = "[took $duration]($style) "
+style = "bold yellow"
+format = "[\\[$duration\\]]($style) "
 
 [character]
-success_symbol = "[>](bold green)"
-error_symbol = "[>](bold red)"
-vimcmd_symbol = "[<](bold green)"
+success_symbol = "[>>](bold green) "
+error_symbol = "[>>](bold red) "
+vimcmd_symbol = "[<<](bold green) "
