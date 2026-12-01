@@ -248,9 +248,9 @@ with open(conf_path, 'r') as f:
 
 pattern = r'\[arcade-local\]\nSigLevel = [^\n]+\n(Server = [^\n]+\n)+'
 replacement = '[arcade-local]\nSigLevel = Optional TrustAll\n'
+replacement += 'Server = file://${LOCAL_REPO_DIR}\n'
 if '${CORE_REPO_DIR}' and '${CORE_REPO_DIR}' != '':
     replacement += 'Server = file://${CORE_REPO_DIR}\n'
-replacement += 'Server = file://${LOCAL_REPO_DIR}\n'
 
 new_content = re.sub(pattern, replacement, content)
 with open(conf_path, 'w') as f:
