@@ -11,12 +11,8 @@ if [[ -f "/home/arcade/.zshrc" ]]; then
     # Add starship and fetch to /etc/zsh/zshrc.local so it loads cleanly alongside grml
     mkdir -p /etc/zsh
     cat << 'EOS' > /etc/zsh/zshrc.local
-if command -v starship &>/dev/null; then
-    # Use ASCII/16-color starship config on Linux virtual console (tty1..tty6)
-    if [[ "${TERM:-}" == "linux" ]] && [ -f "$HOME/.config/starship-tty.toml" ]; then
-        export STARSHIP_CONFIG="$HOME/.config/starship-tty.toml"
-    fi
-    # Disable grml prompt handlers so starship prompt takes over
+if [[ "${TERM:-}" != "linux" ]] && command -v starship &>/dev/null; then
+    # Disable grml prompt handlers so starship prompt takes over in GUI terminals
     precmd_functions=(${precmd_functions:#prompt_*})
     RPROMPT=''
     eval "$(starship init zsh)"
@@ -30,10 +26,7 @@ fi
 
 # Ensure bash loads starship and fastfetch for all users
 cat << 'EOS' > /etc/bash.bashrc.local
-if command -v starship &>/dev/null; then
-    if [[ "${TERM:-}" == "linux" ]] && [ -f "$HOME/.config/starship-tty.toml" ]; then
-        export STARSHIP_CONFIG="$HOME/.config/starship-tty.toml"
-    fi
+if [[ "${TERM:-}" != "linux" ]] && command -v starship &>/dev/null; then
     eval "$(starship init bash)"
 fi
 if [[ $- == *i* ]] && [ -f "$HOME/.config/fastfetch/fetch.sh" ]; then

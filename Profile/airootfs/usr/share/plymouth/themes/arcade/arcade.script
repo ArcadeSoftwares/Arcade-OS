@@ -7,22 +7,29 @@ screen_height = Window.GetHeight();
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
 
-# ── Logo (scaled to crisp 160x160) ───────────────────
+# ── Centered Logo + Apple-style Soft Glow ────────────
 logo_raw    = Image("logo.png");
 logo_size   = 160;
 logo_image  = logo_raw.Scale(logo_size, logo_size);
 logo_sprite = Sprite(logo_image);
 logo_x = (screen_width  - logo_size) / 2;
-logo_y = (screen_height - logo_size) / 2 - 52;
+logo_y = (screen_height - logo_size) / 2 - 20;
 logo_sprite.SetX(logo_x);
 logo_sprite.SetY(logo_y);
 logo_sprite.SetZ(10);
 
-# ── Progress Bar (sleek 240x5) ───────────────────────
+glow_image  = Image("logo_glow.png");
+glow_sprite = Sprite(glow_image);
+glow_sprite.SetX((screen_width  - glow_image.GetWidth())  / 2);
+glow_sprite.SetY(logo_y + (logo_size - glow_image.GetHeight()) / 2);
+glow_sprite.SetZ(9);
+glow_sprite.SetOpacity(0.6);
+
+# ── Progress Bar (shifted to bottom) ─────────────────
 bar_width  = 240;
 bar_height = 5;
 bar_x = (screen_width - bar_width) / 2;
-bar_y = logo_y + logo_size + 32;
+bar_y = screen_height - 96;
 
 # Track — drawn once
 track_raw    = Image("bar_track.png");
@@ -42,25 +49,41 @@ fill_image = Image("bar_fill.png");
 current_progress = 0.0;
 target_progress = 0.0;
 last_width = 0;
+glow_phase = 0.0;
 
-# ── Credit Label + Heart Icon Below Loader ───────────
-credit_image = Image.Text("Created By Abhinav", 0.78, 0.78, 0.84, 1.0, "Sans 11");
-heart_image  = Image("heart.png");
-if (credit_image) {
-    gap = 6;
-    total_w = credit_image.GetWidth() + gap + heart_image.GetWidth();
-    start_x = (screen_width - total_w) / 2;
-    credit_y = bar_y + bar_height + 24;
+# ── Credit Label Below Bottom Loader ─────────────────
+txt_made   = Image.Text("Made with ", 0.72, 0.72, 0.78, 1.0, "Sans 11");
+heart_img  = Image("heart.png");
+txt_by     = Image.Text(" by ", 0.72, 0.72, 0.78, 1.0, "Sans 11");
+txt_author = Image.Text("Abhinav", 0.96, 0.96, 1.0, 1.0, "Sans Bold 11");
 
-    credit_sprite = Sprite(credit_image);
-    credit_sprite.SetX(start_x);
-    credit_sprite.SetY(credit_y);
-    credit_sprite.SetZ(10);
+if (txt_made && txt_by && txt_author) {
+    total_w = txt_made.GetWidth() + heart_img.GetWidth() + txt_by.GetWidth() + txt_author.GetWidth();
+    cx = (screen_width - total_w) / 2;
+    cy = bar_y + bar_height + 20;
 
-    heart_sprite = Sprite(heart_image);
-    heart_sprite.SetX(start_x + credit_image.GetWidth() + gap);
-    heart_sprite.SetY(credit_y + (credit_image.GetHeight() - heart_image.GetHeight()) / 2);
-    heart_sprite.SetZ(10);
+    s_made = Sprite(txt_made);
+    s_made.SetX(cx);
+    s_made.SetY(cy);
+    s_made.SetZ(10);
+    cx = cx + txt_made.GetWidth();
+
+    s_heart = Sprite(heart_img);
+    s_heart.SetX(cx);
+    s_heart.SetY(cy + (txt_made.GetHeight() - heart_img.GetHeight()) / 2);
+    s_heart.SetZ(10);
+    cx = cx + heart_img.GetWidth();
+
+    s_by = Sprite(txt_by);
+    s_by.SetX(cx);
+    s_by.SetY(cy);
+    s_by.SetZ(10);
+    cx = cx + txt_by.GetWidth();
+
+    s_author = Sprite(txt_author);
+    s_author.SetX(cx);
+    s_author.SetY(cy);
+    s_author.SetZ(10);
 }
 
 fun update_bar (prog) {
@@ -85,10 +108,14 @@ Plymouth.SetBootProgressFunction(
   }
 );
 
-# Smooth 50 FPS refresh loop that advances the bar smoothly with real boot time
+# Smooth 50 FPS refresh loop: glow pulse + progress bar easing
 Plymouth.SetRefreshRate(50);
 Plymouth.SetRefreshFunction(
   fun() {
+    glow_phase = glow_phase + 0.06;
+    glow_alpha = 0.65 + 0.30 * Math.Sin(glow_phase);
+    glow_sprite.SetOpacity(glow_alpha);
+
     if (target_progress < 0.95) {
         target_progress = target_progress + 0.0035;
     }

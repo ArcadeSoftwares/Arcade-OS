@@ -1,5 +1,5 @@
-# Load Starship prompt
-if command -v starship &>/dev/null; then
+# Load Starship prompt (GUI terminals only; keep tty1 clean)
+if [[ "${TERM:-}" != "linux" ]] && command -v starship &>/dev/null; then
     eval "$(starship init bash)"
 fi
 
