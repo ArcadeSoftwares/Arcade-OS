@@ -429,13 +429,8 @@ hotreload_workspace() {
     info "Syncing Profile/airootfs overlay..."
     sudo cp -af "${PROFILE_DIR}/airootfs/." "${WORK_DIR}/x86_64/airootfs/"
 
-    info "Clearing initramfs/bootloader/squashfs/ISO markers so mkarchiso repacks cleanly..."
+    info "Clearing airootfs/squashfs/ISO markers so mkarchiso repacks cleanly..."
     sudo rm -f "${WORK_DIR}/base._make_custom_airootfs" \
-               "${WORK_DIR}/base._make_common_grubenv_and_loopbackcfg" \
-               "${WORK_DIR}/base._make_bootmode_uefi.systemd-boot" \
-               "${WORK_DIR}/base._make_bootmode_bios.syslinux" \
-               "${WORK_DIR}/base._make_boot_on_fat" \
-               "${WORK_DIR}/efiboot.img" \
                "${WORK_DIR}/base._mkairootfs_squashfs" \
                "${WORK_DIR}/base._prepare_airootfs_image" \
                "${WORK_DIR}/iso._build_iso_image" \
