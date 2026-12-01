@@ -108,27 +108,31 @@ Plymouth.SetBootProgressFunction(
   }
 );
 
-# Smooth 50 FPS refresh loop: glow pulse + progress bar easing
+# Smooth 50 FPS refresh loop: subtle cyan glow pulse + progress bar reaches 100% smoothly
 Plymouth.SetRefreshRate(50);
 Plymouth.SetRefreshFunction(
   fun() {
-    glow_phase = glow_phase + 0.06;
-    glow_alpha = 0.65 + 0.30 * Math.Sin(glow_phase);
+    glow_phase = glow_phase + 0.05;
+    glow_alpha = 0.25 + 0.20 * Math.Sin(glow_phase);
     glow_sprite.SetOpacity(glow_alpha);
 
-    if (target_progress < 0.95) {
-        target_progress = target_progress + 0.0035;
+    if (target_progress < 1.0) {
+        target_progress = target_progress + 0.008;
+        if (target_progress > 1.0) target_progress = 1.0;
     }
     if (current_progress < target_progress) {
-        current_progress = current_progress + (target_progress - current_progress) * 0.15;
+        current_progress = current_progress + (target_progress - current_progress) * 0.22;
+        if (current_progress > 0.995) current_progress = 1.0;
         update_bar(current_progress);
     }
   }
 );
 
-# When boot completes and Plymouth is ordered to quit, fill bar to 100%
+# When boot completes and Plymouth is ordered to quit, ensure bar is at 100%
 Plymouth.SetQuitFunction(
   fun() {
+    target_progress = 1.0;
+    current_progress = 1.0;
     update_bar(1.0);
   }
 );
