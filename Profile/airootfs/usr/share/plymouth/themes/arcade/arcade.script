@@ -113,7 +113,7 @@ Plymouth.SetRefreshRate(50);
 Plymouth.SetRefreshFunction(
   fun() {
     glow_phase = glow_phase + 0.05;
-    glow_alpha = 0.25 + 0.20 * Math.Sin(glow_phase);
+    glow_alpha = 0.55 + 0.35 * Math.Sin(glow_phase);
     glow_sprite.SetOpacity(glow_alpha);
 
     if (target_progress < 1.0) {
