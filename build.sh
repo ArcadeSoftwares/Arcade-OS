@@ -147,6 +147,7 @@ usage() {
     echo ""
     echo -e "${WHITE}${BOLD}Build Options:${NC}"
     echo -e "  ${CYAN}--clean${NC}               Clean previous build workspaces (${GRAY}work/${NC} and ${GRAY}out/${NC})"
+    echo -e "  ${CYAN}--hotreload${NC}           Fast rebuild: update local-repo + airootfs and repack ISO (~60s)"
     echo -e "  ${CYAN}--sync${NC}                Synchronize latest Calamares & Plasma configs from ArcadeLinux-Core"
     echo -e "  ${CYAN}--info${NC}                Display Arcade-OS AnimeTerminal branding and specs"
     echo -e "  ${CYAN}--help, -h${NC}            Show this help message"
@@ -405,7 +406,30 @@ run_vm() {
 # Entrypoint
 # ------------------------------------------------------------------------------
 
+hotreload_workspace() {
+    step_header "Hot-Reloading Local Packages & airootfs"
+    if [[ ! -d "${WORK_DIR}/x86_64/airootfs" ]]; then
+        warn "No existing work/x86_64/airootfs found — falling back to full build."
+        return 0
+    fi
+
+    info "Updating arcade-local packages inside existing airootfs..."
+    sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -U --noconfirm "${LOCAL_REPO_DIR}"/*.pkg.tar.zst
+
+    info "Syncing Profile/airootfs overlay..."
+    sudo cp -af "${PROFILE_DIR}/airootfs/." "${WORK_DIR}/x86_64/airootfs/"
+
+    info "Clearing squashfs/ISO markers so mkarchiso repacks only..."
+    sudo rm -f "${WORK_DIR}/base._mkairootfs_squashfs" \
+               "${WORK_DIR}/base._prepare_airootfs_image" \
+               "${WORK_DIR}/iso._build_iso_image" \
+               "${WORK_DIR}/build._build_buildmode_iso"
+    sudo rm -f "${OUT_DIR}"/*.iso
+    success "Hot-reload prep complete — mkarchiso will skip pacstrap."
+}
+
 DO_CLEAN=false
+DO_HOTRELOAD=false
 DO_SYNC=false
 
 for arg in "$@"; do
@@ -426,6 +450,10 @@ while [[ $# -gt 0 ]]; do
             DO_CLEAN=true
             shift
             ;;
+        --hotreload)
+            DO_HOTRELOAD=true
+            shift
+            ;;
         --sync)
             DO_SYNC=true
             shift
@@ -444,6 +472,8 @@ done
 
 if [[ "$DO_CLEAN" == true ]]; then
     clean_workspace
+elif [[ "$DO_HOTRELOAD" == true ]]; then
+    hotreload_workspace
 fi
 
 check_dependencies
