@@ -16,6 +16,11 @@ if [[ "${TERM:-}" != "linux" ]] && command -v starship &>/dev/null; then
     precmd_functions=(${precmd_functions:#prompt_*})
     RPROMPT=''
     eval "$(starship init zsh)"
+elif [[ "${TERM:-}" == "linux" ]]; then
+    # Clean, styled native Zsh prompt for tty1..tty6 (no starship)
+    precmd_functions=(${precmd_functions:#prompt_*})
+    RPROMPT=''
+    PROMPT='%B%F{red}%n%f%F{magenta}@%f%F{cyan}%m%f %F{green}%~%f %(?.%F{green}>%f.%F{red}>%f)%b '
 fi
 if [[ -o interactive ]] && [ -f "$HOME/.config/fastfetch/fetch.sh" ]; then
     bash "$HOME/.config/fastfetch/fetch.sh"
@@ -28,6 +33,8 @@ fi
 cat << 'EOS' > /etc/bash.bashrc.local
 if [[ "${TERM:-}" != "linux" ]] && command -v starship &>/dev/null; then
     eval "$(starship init bash)"
+elif [[ "${TERM:-}" == "linux" ]]; then
+    PS1='\[\e[1;31m\]\u\[\e[1;35m\]@\[\e[1;36m\]\h \[\e[1;32m\]\w \[\e[1;32m\]>\[\e[0m\] '
 fi
 if [[ $- == *i* ]] && [ -f "$HOME/.config/fastfetch/fetch.sh" ]; then
     bash "$HOME/.config/fastfetch/fetch.sh"
