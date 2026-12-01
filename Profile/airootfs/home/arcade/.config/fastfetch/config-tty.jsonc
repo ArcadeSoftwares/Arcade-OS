@@ -1,0 +1,96 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+
+  "logo": {
+    "type": "none"
+  },
+
+  "display": {
+    "separator": "  ",
+    "brightColor": true,
+    "percent": {
+      "type": 3
+    }
+  },
+
+  "modules": [
+    {
+      "type": "break"
+    },
+    {
+      "type": "title",
+      "format": "  \u001b[1;31m{user-name}\u001b[1;35m@\u001b[1;36m{host-name}\u001b[0m"
+    },
+    {
+      "type": "separator",
+      "string": "-",
+      "times": 36,
+      "outputColor": "red"
+    },
+    {
+      "type": "os",
+      "key": " OS",
+      "keyColor": "red",
+      "format": "\u001b[1;31m{name} {arch}\u001b[0m"
+    },
+    {
+      "type": "kernel",
+      "key": " Kernel",
+      "keyColor": "magenta",
+      "format": "\u001b[1;35m{release}\u001b[0m"
+    },
+    {
+      "type": "uptime",
+      "key": " Uptime",
+      "keyColor": "green",
+      "format": "\u001b[1;32m{1}d {2}h {3}m\u001b[0m"
+    },
+    {
+      "type": "shell",
+      "key": " Shell",
+      "keyColor": "cyan",
+      "format": "\u001b[1;36m{exe-name} {version}\u001b[0m"
+    },
+    {
+      "type": "terminal",
+      "key": " Term",
+      "keyColor": "red",
+      "format": "\u001b[1;31m{pretty-name}\u001b[0m"
+    },
+    {
+      "type": "separator",
+      "string": "-",
+      "times": 36,
+      "outputColor": "green"
+    },
+    {
+      "type": "cpu",
+      "key": " CPU",
+      "keyColor": "cyan",
+      "format": "\u001b[1;36m{name}\u001b[0m"
+    },
+    {
+      "type": "memory",
+      "key": " RAM",
+      "keyColor": "red",
+      "format": "\u001b[1;31m{used} / {total}\u001b[0m"
+    },
+    {
+      "type": "disk",
+      "key": " Disk",
+      "keyColor": "cyan",
+      "folders": "/",
+      "format": "\u001b[1;36m{size-used} / {size-total}\u001b[0m"
+    },
+    {
+      "type": "separator",
+      "string": "-",
+      "times": 36,
+      "outputColor": "cyan"
+    },
+    {
+      "type": "custom",
+      "format": " \u001b[1;31mFORKED FOR PRIVACY \u001b[1;35m| \u001b[1;36mBUILT FOR SPEED\u001b[0m"
+    }
+  ]
+}
