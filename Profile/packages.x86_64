@@ -141,6 +141,10 @@ ttf-nerd-fonts-symbols
 calamares
 kpmcore
 
+# TEMPORARY: Kiosk Wayland compositor + Qt6 Wayland QPA plugin for testing Calamares (to be replaced by Arcade compositor)
+cage
+qt6-wayland
+
 # Network
 networkmanager
 

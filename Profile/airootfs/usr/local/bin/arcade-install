@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# TEMPORARY: Launch Calamares inside cage (tiny kiosk Wayland compositor).
+# To be replaced by the Arcade compositor.
+set -euo pipefail
+
+export QT_QPA_PLATFORM=wayland
+exec cage -- sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,QT_QPA_PLATFORM /usr/bin/calamares
