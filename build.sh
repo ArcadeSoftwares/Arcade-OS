@@ -407,25 +407,41 @@ run_vm() {
 # ------------------------------------------------------------------------------
 
 hotreload_workspace() {
-    step_header "Hot-Reloading Local Packages & airootfs"
+    step_header "Hot-Reloading Arcade-Crystal, Local Packages & airootfs"
     if [[ ! -d "${WORK_DIR}/x86_64/airootfs" ]]; then
         warn "No existing work/x86_64/airootfs found — falling back to full build."
         return 0
     fi
 
-    info "Updating arcade-local packages inside existing airootfs..."
+    local crystal_dir="${SCRIPT_DIR}/../Arcade-Crystal"
+    if [[ -x "${crystal_dir}/scripts/dev.sh" ]]; then
+        info "Building latest Arcade-Crystal packages into local-repo..."
+        "${crystal_dir}/scripts/dev.sh" build
+    fi
+
+    configure_pacman
+
+    info "Syncing & upgrading packages (including new dependencies) inside airootfs..."
+    mapfile -t pkgs < <(grep -vE '^\s*#|^\s*$' "${PROFILE_DIR}/packages.x86_64")
+    sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -Sy --needed --noconfirm "${pkgs[@]}"
     sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -U --noconfirm "${LOCAL_REPO_DIR}"/*.pkg.tar.zst
 
     info "Syncing Profile/airootfs overlay..."
     sudo cp -af "${PROFILE_DIR}/airootfs/." "${WORK_DIR}/x86_64/airootfs/"
 
-    info "Clearing squashfs/ISO markers so mkarchiso repacks only..."
-    sudo rm -f "${WORK_DIR}/base._mkairootfs_squashfs" \
+    info "Clearing initramfs/bootloader/squashfs/ISO markers so mkarchiso repacks cleanly..."
+    sudo rm -f "${WORK_DIR}/base._make_custom_airootfs" \
+               "${WORK_DIR}/base._make_common_grubenv_and_loopbackcfg" \
+               "${WORK_DIR}/base._make_bootmode_uefi.systemd-boot" \
+               "${WORK_DIR}/base._make_bootmode_bios.syslinux" \
+               "${WORK_DIR}/base._make_boot_on_fat" \
+               "${WORK_DIR}/efiboot.img" \
+               "${WORK_DIR}/base._mkairootfs_squashfs" \
                "${WORK_DIR}/base._prepare_airootfs_image" \
                "${WORK_DIR}/iso._build_iso_image" \
                "${WORK_DIR}/build._build_buildmode_iso"
     sudo rm -f "${OUT_DIR}"/*.iso
-    success "Hot-reload prep complete — mkarchiso will skip pacstrap."
+    success "Hot-reload prep complete — mkarchiso will skip base pacstrap and repack ISO."
 }
 
 DO_CLEAN=false
