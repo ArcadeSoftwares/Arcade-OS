@@ -141,6 +141,9 @@ ttf-nerd-fonts-symbols
 calamares
 kpmcore
 
+# GUI Layer (arcade-local): arcade-compositor, arcade-shell, arcade-greeter, greetd will be added here
+# See docs/gui-layer.md for the integration contract.
+
 # TEMPORARY: Kiosk Wayland compositor + Qt6 Wayland QPA plugin for testing Calamares (to be replaced by Arcade compositor)
 cage
 qt6-wayland
