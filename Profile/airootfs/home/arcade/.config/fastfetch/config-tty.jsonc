@@ -89,8 +89,13 @@
       "outputColor": "cyan"
     },
     {
+      "type": "colors",
+      "paddingLeft": 2,
+      "symbol": "block"
+    },
+    {
       "type": "custom",
-      "format": " \u001b[1;31mFORKED FOR PRIVACY \u001b[1;35m| \u001b[1;36mBUILT FOR SPEED\u001b[0m"
+      "format": " \u001b[1;31mFORKED \u001b[1;35mFOR \u001b[1;36mPRIVACY \u001b[1;32mBUILT \u001b[1;31mFOR \u001b[1;36mSPEED\u001b[0m"
     }
   ]
 }

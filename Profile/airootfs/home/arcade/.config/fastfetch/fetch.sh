@@ -6,10 +6,10 @@ IMG_COLS=32
 IMG_ROWS=16
 
 if [[ "${TERM:-}" == "linux" ]]; then
-    # Linux virtual console (tty1..tty6): use ASCII/block symbols and 16-color palette
+    # Linux virtual console (tty1..tty6): solid block symbols (no random ASCII letters) + 16-color palette
     mapfile -t img < <(chafa "$IMG" \
       --size "${IMG_COLS}x${IMG_ROWS}" \
-      --symbols ascii \
+      --symbols solid \
       --colors 16 \
       --dither none \
       2>/dev/null)

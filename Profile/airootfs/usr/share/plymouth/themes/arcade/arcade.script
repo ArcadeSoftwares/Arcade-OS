@@ -7,22 +7,22 @@ screen_height = Window.GetHeight();
 Window.SetBackgroundTopColor(0, 0, 0);
 Window.SetBackgroundBottomColor(0, 0, 0);
 
-# ── Logo (scaled to crisp 120x120) ───────────────────
+# ── Logo (scaled to crisp 160x160) ───────────────────
 logo_raw    = Image("logo.png");
-logo_size   = 120;
+logo_size   = 160;
 logo_image  = logo_raw.Scale(logo_size, logo_size);
 logo_sprite = Sprite(logo_image);
 logo_x = (screen_width  - logo_size) / 2;
-logo_y = (screen_height - logo_size) / 2 - 48;
+logo_y = (screen_height - logo_size) / 2 - 52;
 logo_sprite.SetX(logo_x);
 logo_sprite.SetY(logo_y);
 logo_sprite.SetZ(10);
 
-# ── Progress Bar (sleek 220x4) ───────────────────────
-bar_width  = 220;
-bar_height = 4;
+# ── Progress Bar (sleek 240x5) ───────────────────────
+bar_width  = 240;
+bar_height = 5;
 bar_x = (screen_width - bar_width) / 2;
-bar_y = logo_y + logo_size + 36;
+bar_y = logo_y + logo_size + 32;
 
 # Track — drawn once
 track_raw    = Image("bar_track.png");
@@ -43,13 +43,24 @@ current_progress = 0.0;
 target_progress = 0.0;
 last_width = 0;
 
-# ── Credit Label Below Loader ────────────────────────
-credit_image = Image.Text("Created By Abhinav ❤", 0.72, 0.72, 0.78, 1.0, "Sans 11");
+# ── Credit Label + Heart Icon Below Loader ───────────
+credit_image = Image.Text("Created By Abhinav", 0.78, 0.78, 0.84, 1.0, "Sans 11");
+heart_image  = Image("heart.png");
 if (credit_image) {
+    gap = 6;
+    total_w = credit_image.GetWidth() + gap + heart_image.GetWidth();
+    start_x = (screen_width - total_w) / 2;
+    credit_y = bar_y + bar_height + 24;
+
     credit_sprite = Sprite(credit_image);
-    credit_sprite.SetX((screen_width - credit_image.GetWidth()) / 2);
-    credit_sprite.SetY(bar_y + bar_height + 24);
+    credit_sprite.SetX(start_x);
+    credit_sprite.SetY(credit_y);
     credit_sprite.SetZ(10);
+
+    heart_sprite = Sprite(heart_image);
+    heart_sprite.SetX(start_x + credit_image.GetWidth() + gap);
+    heart_sprite.SetY(credit_y + (credit_image.GetHeight() - heart_image.GetHeight()) / 2);
+    heart_sprite.SetZ(10);
 }
 
 fun update_bar (prog) {
