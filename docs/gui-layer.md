@@ -1,6 +1,6 @@
-# Arcade OS GUI Layer Integration Contract
+# Arcade Crystal — GUI Layer Integration Contract
 
-This document defines the integration hook between the minimal `Arcade-OS` base ISO and the external GUI layer (built in a separate repository). No GUI components are implemented in this repository.
+This document defines the integration hook between the minimal `Arcade-OS` base ISO and **Arcade Crystal** (the custom Apple-inspired, minimal liquid-glass Wayland desktop environment built in a separate repository). No GUI components are implemented in this repository.
 
 ## 1. Packaging & Repository Delivery
 
