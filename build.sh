@@ -376,6 +376,7 @@ run_vm() {
     fi
 
     qemu_args+=("-vga" "virtio" "-display" "gtk,gl=on")
+    qemu_args+=("-device" "qemu-xhci" "-device" "usb-tablet")
     qemu_args+=("-audiodev" "pa,id=snd0" "-device" "intel-hda" "-device" "hda-duplex,audiodev=snd0")
 
     if [[ "$boot_mode" == "uefi" ]]; then
@@ -397,7 +398,7 @@ run_vm() {
     info "Launching virtual machine window..."
     if ! qemu-system-x86_64 "${qemu_args[@]}" 2>/dev/null; then
         warn "Direct OpenGL rendering failed. Launching standard GTK fallback..."
-        qemu-system-x86_64 -m "$memory" -smp "$cores" -cdrom "$target_iso" -boot d -enable-kvm -vga virtio -display gtk
+        qemu-system-x86_64 -m "$memory" -smp "$cores" -cdrom "$target_iso" -boot d -enable-kvm -vga virtio -display gtk -device qemu-xhci -device usb-tablet
     fi
     success "Virtual machine session ended."
 }
