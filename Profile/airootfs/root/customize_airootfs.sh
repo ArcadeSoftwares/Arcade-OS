@@ -4,6 +4,7 @@ set -e
 # Ensure /etc/group and /etc/gshadow stay in sync with system users/groups
 systemd-sysusers 2>/dev/null || true
 grpconv 2>/dev/null || true
+pwconv 2>/dev/null || true
 
 # Configure Plymouth boot theme
 plymouth-set-default-theme -R arcade
