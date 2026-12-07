@@ -202,12 +202,12 @@ sync_core() {
         info "Source repository: ${CYAN}${CORE_REPO_DIR}${NC}"
         
         # Sync Calamares Branding & Configs
-        mkdir -p "${PROFILE_DIR}/airootfs/usr/share/calamares/branding/"
-        cp -r "${CORE_REPO_DIR}/branding/arcade" "${PROFILE_DIR}/airootfs/usr/share/calamares/branding/"
+        mkdir -p "${PROFILE_DIR}/airootfs/usr/share/calamares/branding/arcade"
+        cp -af "${CORE_REPO_DIR}/branding/arcade/." "${PROFILE_DIR}/airootfs/usr/share/calamares/branding/arcade/"
         mkdir -p "${PROFILE_DIR}/airootfs/etc/calamares/"
-        cp "${CORE_REPO_DIR}/settings.conf" "${PROFILE_DIR}/airootfs/etc/calamares/"
+        cp -f "${CORE_REPO_DIR}/settings.conf" "${PROFILE_DIR}/airootfs/etc/calamares/"
         mkdir -p "${PROFILE_DIR}/airootfs/etc/calamares/modules/"
-        cp -r "${CORE_REPO_DIR}/modules/"* "${PROFILE_DIR}/airootfs/etc/calamares/modules/"
+        cp -af "${CORE_REPO_DIR}/modules/." "${PROFILE_DIR}/airootfs/etc/calamares/modules/"
         
         # Sync Package if present
         local pkg
@@ -482,16 +482,21 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+check_dependencies
+
 if [[ "$DO_CLEAN" == true ]]; then
     clean_workspace
-elif [[ "$DO_HOTRELOAD" == true ]]; then
-    hotreload_workspace
 fi
-
-check_dependencies
 
 if [[ "$DO_SYNC" == true ]]; then
     sync_core
+fi
+
+if [[ "$DO_HOTRELOAD" == true ]]; then
+    if [[ "$DO_SYNC" != true ]]; then
+        sync_core
+    fi
+    hotreload_workspace
 fi
 
 configure_pacman
