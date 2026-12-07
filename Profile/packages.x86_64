@@ -154,3 +154,5 @@ btop
 wl-clipboard
 base-devel
 git
+earlyoom
+zram-generator

@@ -1,0 +1,1 @@
+EARLYOOM_ARGS="-r 60 -m 5 -s 10 --avoid '(^|/)(init|systemd|wayfire|quickshell|greetd|Xwayland|dbus-daemon|dbus-broker)$' --prefer '(^|/)(firefox|chromium|brave|code|electron|python|java|cargo|cc1plus|ld)$'"
