@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -e
 
+# Ensure UTF-8 locale is generated
+if [ -f /etc/locale.gen ]; then
+    sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+    locale-gen 2>/dev/null || true
+fi
+
 # Ensure /etc/group and /etc/gshadow stay in sync with system users/groups
 systemd-sysusers 2>/dev/null || true
 grpconv 2>/dev/null || true
