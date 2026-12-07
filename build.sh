@@ -425,7 +425,33 @@ hotreload_workspace() {
     info "Syncing & upgrading packages (including new dependencies) inside airootfs..."
     mapfile -t pkgs < <(grep -vE '^\s*#|^\s*$' "${PROFILE_DIR}/packages.x86_64")
     sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -Sy --needed --noconfirm "${pkgs[@]}"
-    sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -U --noconfirm "${LOCAL_REPO_DIR}"/*.pkg.tar.zst
+    # Pick only the newest archive for each package name. The repo may contain
+    # both old and new builds (and their debug packages); passing every archive
+    # to one pacman -U call makes pacman reject duplicate targets.
+    local -A newest_archive=() newest_version=()
+    local archive package_name package_version current_version
+    while IFS= read -r -d '' archive; do
+        package_name=$(pacman -Qpq "$archive")
+        package_version=$(pacman -Qpi "$archive" | sed -n 's/^Version[[:space:]]*:[[:space:]]*//p' | head -n 1)
+        if [[ -z "$package_name" || -z "$package_version" ]]; then
+            error "Could not read package metadata from $archive"
+        fi
+        current_version="${newest_version[$package_name]:-}"
+        if [[ -z "$current_version" ]] || (( $(vercmp "$package_version" "$current_version") > 0 )); then
+            newest_version[$package_name]="$package_version"
+            newest_archive[$package_name]="$archive"
+        fi
+    done < <(find "${LOCAL_REPO_DIR}" -maxdepth 1 -type f -name '*.pkg.tar.zst' -print0)
+
+    local -a latest_local_packages=()
+    for archive in "${newest_archive[@]}"; do
+        latest_local_packages+=("$archive")
+    done
+    if ((${#latest_local_packages[@]})); then
+        sudo pacman -r "${WORK_DIR}/x86_64/airootfs" --config "${PROFILE_DIR}/pacman.conf" -U --noconfirm "${latest_local_packages[@]}"
+    else
+        warn "No package archives found in ${LOCAL_REPO_DIR}; skipping local package install."
+    fi
 
     info "Syncing Profile/airootfs overlay..."
     sudo cp -af "${PROFILE_DIR}/airootfs/." "${WORK_DIR}/x86_64/airootfs/"
