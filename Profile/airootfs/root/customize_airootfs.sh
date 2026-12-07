@@ -5,6 +5,8 @@ set -e
 systemd-sysusers 2>/dev/null || true
 grpconv 2>/dev/null || true
 pwconv 2>/dev/null || true
+chown root:root /etc/sudoers /etc/sudoers.d/* 2>/dev/null || true
+chmod 440 /etc/sudoers /etc/sudoers.d/* 2>/dev/null || true
 
 # Configure Plymouth boot theme
 plymouth-set-default-theme -R arcade
