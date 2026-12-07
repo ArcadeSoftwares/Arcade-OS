@@ -8,3 +8,4 @@ optical:x:993:arcade
 arcade:x:1000:
 autologin:x:972:arcade
 shadow:x:42:
+users:x:985:
