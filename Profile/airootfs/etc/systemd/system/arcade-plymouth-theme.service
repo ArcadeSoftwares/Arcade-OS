@@ -6,7 +6,7 @@ ConditionPathExists=/usr/share/plymouth/themes/arcade/arcade.plymouth
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/plymouth-set-default-theme -R arcade
+ExecStart=/usr/bin/plymouth-set-default-theme arcade
 RemainAfterExit=yes
 
 [Install]
